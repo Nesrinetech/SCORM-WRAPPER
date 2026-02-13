@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    <title>My SCORM Wrapper Test</title>
+    <script src="js/scorm-api-wrapper.js"></script>
+</head>
+<body>
+    <h1>SCORM Wrapper Content Test</h1>
+    <p>Status: <span id="status">Connecting...</span></p>
+
+    <button id="finishBtn" style="padding: 10px 20px; font-size: 16px;">
+        Complete Course
+    </button>
+
+    <script>
+        var scorm = pipwerks.SCORM;
+
+        window.onload = function() {
+            var initSuccess = scorm.init();
+            document.getElementById("status").innrText = initSuccess ? "Connected to LMS" : "Running Locally (No LMS)";
+
+        };
+
+        document.getElementById("finishBtn").onclick = function() {
+            scorm.set("cmi.core.score.raw", "100");
+            scorm.set("cmi.core.lesson_status", "completed");
+            scorm.save();
+            scorm.quit();
+
+            alert("Score is sent! You can close this tab.");
+        };
+    </script>
+</body>
+</html>
